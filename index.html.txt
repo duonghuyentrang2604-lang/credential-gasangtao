@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bee's Credentials</title>
+    <style>
+        body { font-family: sans-serif; background: #121212; margin: 0; padding: 20px; color: #eee; display: flex; flex-direction: column; align-items: center; }
+        h1 { margin-bottom: 30px; font-weight: 300; letter-spacing: 2px; text-transform: uppercase; }
+        .gallery { display: flex; flex-direction: column; gap: 20px; width: 100%; max-width: 850px; }
+        img { width: 100%; height: auto; border-radius: 8px; box-shadow: 0 5px 20px rgba(0,0,0,0.6); transition: transform 0.3s; }
+        img:hover { transform: scale(1.01); }
+        .footer { margin: 60px 0; opacity: 0.4; font-size: 0.8em; }
+    </style>
+</head>
+<body>
+
+    <h1>My Credentials</h1>
+
+    <div class="gallery" id="bee-gallery">
+        </div>
+
+    <div class="footer">© 2026 - Crafted with ❤️ by Bee</div>
+
+    <script>
+        const gallery = document.getElementById('bee-gallery');
+        
+        // Vòng lặp quét từ 01 đến 65
+        for (let i = 1; i <= 65; i++) {
+            // Định dạng số thành 2 chữ số (01, 02, ..., 65)
+            let fileName = i < 10 ? '0' + i : i; 
+            
+            const img = document.createElement('img');
+            img.src = fileName + '.png'; // Đã đổi sang đuôi .png cho Bee
+            img.alt = 'Credential ' + fileName;
+            img.loading = 'lazy'; // Ảnh nào cuộn tới mới load cho nhanh máy
+            
+            // Xử lý nếu lỡ tay thiếu file hoặc sai tên
+            img.onerror = function() { this.style.display = 'none'; }; 
+            
+            gallery.appendChild(img);
+        }
+    </script>
+</body>
+</html>
